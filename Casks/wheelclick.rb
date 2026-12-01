@@ -1,6 +1,6 @@
 cask "wheelclick" do
-  version "1.1.21"
-  sha256 "054215104ffa4b7acff6dbc86f19ab552cc41c2696e2c3af3a2cc99212727c92"
+  version "1.1.22"
+  sha256 "aebc951eebe3a909c959d8174ff1ea7d4ad9aaaa63d1a7cb90f83706526c8790"
 
   # Byte-identical to WheelClick.dmg on the same release (same sha256); it is a
   # second copy under a second name purely so GitHub's per-asset download
