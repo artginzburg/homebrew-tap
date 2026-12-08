@@ -17,6 +17,8 @@ jobs:
               image: ghcr.io/homebrew/brew:main
               options: --privileged
     runs-on: ${{ matrix.os }}
+    # A healthy run takes under 10 minutes; one that hangs should fail, not hold a release for an hour.
+    timeout-minutes: 30
     container: ${{ fromJSON(toJSON(matrix.container)) }} # zizmor: ignore[unpinned-images]
     permissions:
       actions: read
@@ -41,7 +43,11 @@ jobs:
 
       - run: brew test-bot --only-setup
 
+      # Style, readall and audit already check every OS and arch (--os=all --arch=all), so one
+      # Apple-silicon run says all there is. On the Intel runner `brew style` alone took 78 minutes
+      # on 2026-12-08 and held the WheelClick 1.1.23 release; Intel stays for PR bottles.
       - run: brew test-bot --only-tap-syntax
+        if: matrix.os != 'macos-15-intel'
       - run: brew test-bot --only-formulae
         if: github.event_name == 'pull_request'
 
